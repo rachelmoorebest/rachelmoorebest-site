@@ -19,11 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Build calendar availability
@@ -32,5 +29,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  # Deploy runs as its own job so the uploaded artifact is registered before
+  # deploy-pages looks for it. Doing both in one job failed ~1 run in 4 with
+  # "No artifacts named github-pages were found", which emailed Rachel each time.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
