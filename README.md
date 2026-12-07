@@ -8,6 +8,7 @@ A faithful copy of the live Squarespace site, written as plain HTML/CSS with no 
 - `assets/`: headshot (original file from Squarespace) and favicon
 - `calendar/`: the /calendar availability page (`index.html`, `calendar.js`)
 - `personal/`: the /personal availability page (every day, 7 AM–10 PM), sharing `calendar/calendar.js`
+- `negotiationfieldguide/`: the /negotiationfieldguide page (6.927 course field guide), generated from the course Google Doc; `guide.css` and `guide.js` hold its styling and contents-sidebar behavior
 - `scripts/build_busy.py`: turns the public free/busy Google Calendar feed into `calendar/busy.json` and `personal/busy.json`
 - `.github/workflows/deploy.yml`: publishes the site on every push and every 15 minutes, rebuilding the calendar data each time
 - `CNAME`: tells GitHub Pages the domain
