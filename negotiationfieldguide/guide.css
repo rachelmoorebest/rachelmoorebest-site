@@ -71,6 +71,7 @@ html { scroll-behavior: smooth; }
 .guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
 .guide th { font-weight: 400; background: var(--band); border-bottom-color: #cfcfca; }
 .guide td:first-child { font-weight: 400; }
+.guide table.tactics td:first-child { font-weight: 300; }
 .guide td p, .guide th p { margin: 0; }
 
 /* Blank prep worksheets: visible cells to fill in on paper. */
